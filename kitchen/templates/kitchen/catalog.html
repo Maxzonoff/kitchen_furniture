@@ -1,0 +1,394 @@
+{% extends 'kitchen/base.html' %}
+
+{% block title %}Каталог кухонной мебели | PremiumKitchen{% endblock %}
+
+{% block extra_css %}
+<style>
+    .catalog-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .page-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: #e67e22;
+    }
+
+    .kitchen-count {
+        background: #f8f9fa;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-weight: 600;
+        color: #7f8c8d;
+    }
+
+    .filters {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        margin-bottom: 30px;
+    }
+
+    .filters h3 {
+        margin-bottom: 20px;
+        color: #2c3e50;
+    }
+
+    .filter-group {
+        margin-bottom: 20px;
+    }
+
+    .filter-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #34495e;
+    }
+
+    .price-range {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .price-input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .apply-filters {
+        background: #3498db;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background 0.3s;
+    }
+
+    .apply-filters:hover {
+        background: #2980b9;
+    }
+
+    .sorting {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .sort-label {
+        font-weight: 600;
+        color: #34495e;
+    }
+
+    .sort-select {
+        padding: 10px 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background: white;
+    }
+
+    .kitchen-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .kitchen-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+        position: relative;
+    }
+
+    .kitchen-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .kitchen-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: #e74c3c;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        z-index: 2;
+    }
+
+    .kitchen-image-container {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+    }
+
+    .kitchen-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+    }
+
+    .kitchen-card:hover .kitchen-image {
+        transform: scale(1.05);
+    }
+
+    .kitchen-info {
+        padding: 20px;
+    }
+
+    .kitchen-title {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: #2c3e50;
+    }
+
+    .kitchen-title a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .kitchen-title a:hover {
+        color: #e67e22;
+    }
+
+    .kitchen-description {
+        color: #7f8c8d;
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .kitchen-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #27ae60;
+        margin-bottom: 20px;
+    }
+
+    .kitchen-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 2px solid #3498db;
+        color: #3498db;
+    }
+
+    .btn-outline:hover {
+        background: #3498db;
+        color: white;
+    }
+
+    .btn-primary {
+        background: #e67e22;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #d35400;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        margin-top: 50px;
+        gap: 10px;
+    }
+
+    .page-link {
+        padding: 10px 18px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        text-decoration: none;
+        color: #34495e;
+        transition: all 0.3s;
+    }
+
+    .page-link:hover {
+        background: #3498db;
+        color: white;
+        border-color: #3498db;
+    }
+
+    .page-link.active {
+        background: #3498db;
+        color: white;
+        border-color: #3498db;
+    }
+
+    .empty-catalog {
+        text-align: center;
+        padding: 80px 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        grid-column: 1 / -1;
+    }
+
+    .empty-catalog i {
+        font-size: 4rem;
+        color: #bdc3c7;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .catalog-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .kitchen-grid {
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="catalog-header">
+        <h1 class="page-title">Каталог кухонь</h1>
+        <div class="kitchen-count">{{ kitchens|length }} моделей</div>
+    </div>
+
+    <!-- Filters (можно реализовать функциональность позже) -->
+    <div class="filters">
+        <h3>Фильтры</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+            <div class="filter-group">
+                <label for="price-min">Цена от</label>
+                <input type="number" id="price-min" class="price-input" placeholder="0 ₽">
+            </div>
+            <div class="filter-group">
+                <label for="price-max">Цена до</label>
+                <input type="number" id="price-max" class="price-input" placeholder="500000 ₽">
+            </div>
+            <div class="filter-group">
+                <label for="style">Стиль</label>
+                <select id="style" class="price-input">
+                    <option value="">Все стили</option>
+                    <option value="modern">Модерн</option>
+                    <option value="classic">Классика</option>
+                    <option value="loft">Лофт</option>
+                    <option value="scandinavian">Скандинавский</option>
+                </select>
+            </div>
+            <div class="filter-group" style="display: flex; align-items: flex-end;">
+                <button class="apply-filters">Применить фильтры</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sorting -->
+    <div class="sorting">
+        <span class="sort-label">Сортировать:</span>
+        <select class="sort-select">
+            <option value="popular">По популярности</option>
+            <option value="price_asc">По цене (сначала дешевые)</option>
+            <option value="price_desc">По цене (сначала дорогие)</option>
+            <option value="new">Сначала новые</option>
+        </select>
+    </div>
+
+    <!-- Kitchen Grid -->
+    <div class="kitchen-grid">
+        {% for kitchen in kitchens %}
+        <div class="kitchen-card">
+            {% if forloop.counter <= 3 %}
+                <div class="kitchen-badge">Популярное</div>
+            {% endif %}
+
+            <div class="kitchen-image-container">
+                {% if kitchen.image %}
+                    <img src="{{ kitchen.image.url }}" alt="{{ kitchen.name }}" class="kitchen-image">
+                {% else %}
+                    <div style="height: 100%; background: #f1f1f1; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-image" style="font-size: 3rem; color: #bdc3c7;"></i>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="kitchen-info">
+                <h3 class="kitchen-title">
+                    <a href="{% url 'detail' kitchen.slug %}">{{ kitchen.name }}</a>
+                </h3>
+                <p class="kitchen-description">{{ kitchen.description|truncatewords:20 }}</p>
+                <div class="kitchen-price">{{ kitchen.price }} ₽</div>
+                <div class="kitchen-actions">
+                    <a href="{% url 'detail' kitchen.slug %}" class="btn btn-outline">
+                        <i class="fas fa-eye"></i> Подробнее
+                    </a>
+                    <a href="{% url 'cart_add' kitchen.id %}" class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-catalog">
+            <i class="fas fa-search"></i>
+            <h2>Кухни не найдены</h2>
+            <p>В каталоге пока нет кухонь. Добавьте их через админ-панель.</p>
+            <a href="/admin/" class="btn btn-primary" style="margin-top: 20px;">Добавить кухни</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination (можно реализовать позже) -->
+    {% if kitchens %}
+    <div class="pagination">
+        <a href="#" class="page-link"><i class="fas fa-chevron-left"></i></a>
+        <a href="#" class="page-link active">1</a>
+        <a href="#" class="page-link">2</a>
+        <a href="#" class="page-link">3</a>
+        <a href="#" class="page-link">4</a>
+        <a href="#" class="page-link"><i class="fas fa-chevron-right"></i></a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

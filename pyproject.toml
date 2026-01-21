@@ -1,0 +1,19 @@
+[project]
+name = "kitchen-furniture"
+version = "0.1.0"
+description = ""
+authors = [
+    { name = "MaxZ", email = "maxzonoff@gmail.com" }
+]
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.poetry.dependencies]
+python = ">=3.12.4"
+django = ">=6.0.1,<7.0.0"
+pillow = ">=12.1.0,<13.0.0"
+black = ">=26.1.0,<27.0.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,396 @@
+{% extends 'kitchen/base.html' %}
+
+{% block title %}{{ kitchen.name }} | PremiumKitchen{% endblock %}
+
+{% block extra_css %}
+<style>
+    .product-detail {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .product-header {
+        padding: 30px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .product-title {
+        font-size: 2.2rem;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .product-meta {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        color: #7f8c8d;
+        margin-bottom: 20px;
+    }
+
+    .product-rating {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .rating-stars {
+        color: #f39c12;
+    }
+
+    .product-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        padding: 30px;
+    }
+
+    @media (max-width: 992px) {
+        .product-content {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .product-gallery {
+        position: relative;
+    }
+
+    .main-image {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+
+    .image-thumbnails {
+        display: flex;
+        gap: 10px;
+    }
+
+    .thumbnail {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: opacity 0.3s;
+        border: 2px solid transparent;
+    }
+
+    .thumbnail:hover, .thumbnail.active {
+        opacity: 0.8;
+        border-color: #3498db;
+    }
+
+    .product-info {
+        padding-right: 20px;
+    }
+
+    .product-price {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #27ae60;
+        margin-bottom: 25px;
+    }
+
+    .product-description {
+        margin-bottom: 30px;
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .product-features {
+        margin-bottom: 30px;
+    }
+
+    .features-title {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        color: #2c3e50;
+    }
+
+    .features-list {
+        list-style: none;
+    }
+
+    .features-list li {
+        padding: 8px 0;
+        border-bottom: 1px solid #f1f1f1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .features-list li i {
+        color: #27ae60;
+    }
+
+    .product-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 15px 30px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 1.1rem;
+    }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #e67e22, #d35400);
+        color: white;
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(230, 126, 34, 0.2);
+    }
+
+    .btn-secondary {
+        background: #3498db;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background: #2980b9;
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 2px solid #3498db;
+        color: #3498db;
+    }
+
+    .btn-outline:hover {
+        background: #3498db;
+        color: white;
+    }
+
+    .product-specs {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 10px;
+        margin-top: 40px;
+    }
+
+    .specs-title {
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+        color: #2c3e50;
+    }
+
+    .specs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .spec-item {
+        padding: 15px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .spec-name {
+        font-weight: 600;
+        color: #7f8c8d;
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+    }
+
+    .spec-value {
+        font-size: 1.1rem;
+        color: #2c3e50;
+    }
+
+    .related-products {
+        margin-top: 80px;
+    }
+
+    .related-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        color: #2c3e50;
+        text-align: center;
+    }
+
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 25px;
+    }
+
+    .no-image {
+        height: 400px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+    }
+
+    .no-image i {
+        font-size: 4rem;
+        color: #a0aec0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Breadcrumb -->
+    <div style="margin-bottom: 30px;">
+        <a href="{% url 'index' %}" style="color: #3498db; text-decoration: none;">Главная</a>
+        <span style="margin: 0 10px; color: #bdc3c7;">/</span>
+        <a href="{% url 'catalog' %}" style="color: #3498db; text-decoration: none;">Каталог</a>
+        <span style="margin: 0 10px; color: #bdc3c7;">/</span>
+        <span style="color: #7f8c8d;">{{ kitchen.name|truncatechars:30 }}</span>
+    </div>
+
+    <!-- Product Detail -->
+    <div class="product-detail">
+        <div class="product-header">
+            <h1 class="product-title">{{ kitchen.name }}</h1>
+            <div class="product-meta">
+                <div class="product-rating">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span>(4.5)</span>
+                </div>
+                <div><i class="fas fa-check-circle" style="color: #27ae60;"></i> В наличии</div>
+                <div><i class="fas fa-truck"></i> Бесплатная доставка</div>
+            </div>
+        </div>
+
+        <div class="product-content">
+            <div class="product-gallery">
+                {% if kitchen.image %}
+                    <img src="{{ kitchen.image.url }}" alt="{{ kitchen.name }}" class="main-image" id="mainImage">
+                {% else %}
+                    <div class="no-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                {% endif %}
+
+                <!-- Thumbnails (можно добавить дополнительные изображения) -->
+                <div class="image-thumbnails">
+                    {% if kitchen.image %}
+                        <img src="{{ kitchen.image.url }}" alt="Изображение 1" class="thumbnail active" onclick="changeImage(this.src)">
+                    {% endif %}
+                    <!-- Можно добавить больше миниатюр -->
+                </div>
+            </div>
+
+            <div class="product-info">
+                <div class="product-price">{{ kitchen.price }} ₽</div>
+
+                <div class="product-description">
+                    <p>{{ kitchen.description }}</p>
+                </div>
+
+                <div class="product-features">
+                    <h3 class="features-title">Основные характеристики</h3>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Индивидуальный дизайн</li>
+                        <li><i class="fas fa-check"></i> Качественные материалы</li>
+                        <li><i class="fas fa-check"></i> Профессиональная сборка</li>
+                        <li><i class="fas fa-check"></i> Гарантия 5 лет</li>
+                        <li><i class="fas fa-check"></i> Бесплатный замер</li>
+                    </ul>
+                </div>
+
+                <div class="product-actions">
+                    <a href="{% url 'cart_add' kitchen.id %}" class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> Добавить в корзину
+                    </a>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-heart"></i> В избранное
+                    </button>
+                    <a href="{% url 'catalog' %}" class="btn btn-outline">
+                        <i class="fas fa-arrow-left"></i> Назад в каталог
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Specifications -->
+        <div class="product-specs">
+            <h3 class="specs-title">Технические характеристики</h3>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <div class="spec-name">Материал фасадов</div>
+                    <div class="spec-value">МДФ с пленкой ПВХ</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-name">Столешница</div>
+                    <div class="spec-value">Искусственный камень</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-name">Фурнитура</div>
+                    <div class="spec-value">Blum (Австрия)</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-name">Срок изготовления</div>
+                    <div class="spec-value">21-30 дней</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-name">Размер</div>
+                    <div class="spec-value">Индивидуальный</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-name">Цвет</div>
+                    <div class="spec-value">Более 100 вариантов</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="related-products">
+        <h3 class="related-title">Похожие кухни</h3>
+        <div class="related-grid">
+            <!-- Здесь можно добавить вывод похожих товаров -->
+            <div style="text-align: center; padding: 30px; background: #f8f9fa; border-radius: 10px; grid-column: 1 / -1;">
+                <p>Другие кухни из каталога</p>
+                <a href="{% url 'catalog' %}" class="btn btn-primary" style="margin-top: 15px;">
+                    Перейти в каталог
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function changeImage(src) {
+        document.getElementById('mainImage').src = src;
+
+        // Update active thumbnail
+        document.querySelectorAll('.thumbnail').forEach(thumb => {
+            thumb.classList.remove('active');
+        });
+        event.target.classList.add('active');
+    }
+</script>
+{% endblock %}

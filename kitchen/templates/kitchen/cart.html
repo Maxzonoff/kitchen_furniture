@@ -1,0 +1,412 @@
+{% extends 'kitchen/base.html' %}
+
+{% block title %}Корзина покупок | PremiumKitchen{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cart-container {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .cart-header {
+        padding: 25px 30px;
+        border-bottom: 1px solid #eee;
+        background: #f8f9fa;
+    }
+
+    .cart-title {
+        font-size: 1.8rem;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .cart-title i {
+        color: #e67e22;
+    }
+
+    .cart-content {
+        padding: 30px;
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-cart i {
+        font-size: 4rem;
+        color: #bdc3c7;
+        margin-bottom: 20px;
+    }
+
+    .empty-cart h3 {
+        color: #7f8c8d;
+        margin-bottom: 20px;
+    }
+
+    .cart-items {
+        margin-bottom: 40px;
+    }
+
+    .cart-item {
+        display: grid;
+        grid-template-columns: 100px 1fr auto auto;
+        gap: 20px;
+        padding: 25px;
+        border-bottom: 1px solid #eee;
+        align-items: center;
+    }
+
+    @media (max-width: 768px) {
+        .cart-item {
+            grid-template-columns: 80px 1fr;
+            grid-template-rows: auto auto;
+            gap: 15px;
+        }
+
+        .item-price, .item-total, .item-remove {
+            grid-column: 2;
+            justify-self: start;
+        }
+    }
+
+    .item-image {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .item-info h4 {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+        color: #2c3e50;
+    }
+
+    .item-info p {
+        color: #7f8c8d;
+        font-size: 0.9rem;
+    }
+
+    .item-price {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #27ae60;
+    }
+
+    .item-quantity {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .quantity-btn {
+        width: 30px;
+        height: 30px;
+        border: 1px solid #ddd;
+        background: white;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .quantity-input {
+        width: 50px;
+        text-align: center;
+        padding: 5px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .item-total {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #2c3e50;
+    }
+
+    .item-remove {
+        background: #e74c3c;
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s;
+    }
+
+    .item-remove:hover {
+        background: #c0392b;
+    }
+
+    .cart-summary {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 10px;
+    }
+
+    .summary-title {
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+        color: #2c3e50;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .summary-total {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #27ae60;
+    }
+
+    .cart-actions {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 40px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .btn {
+        padding: 15px 30px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 1.1rem;
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 2px solid #3498db;
+        color: #3498db;
+    }
+
+    .btn-outline:hover {
+        background: #3498db;
+        color: white;
+    }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #e67e22, #d35400);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(230, 126, 34, 0.2);
+    }
+
+    .promo-code {
+        margin-top: 30px;
+        padding-top: 30px;
+        border-top: 1px solid #eee;
+    }
+
+    .promo-title {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+        color: #2c3e50;
+    }
+
+    .promo-input {
+        display: flex;
+        gap: 10px;
+    }
+
+    .promo-input input {
+        flex: 1;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+
+    .btn-promo {
+        background: #3498db;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1 class="cart-title">
+                <i class="fas fa-shopping-cart"></i>
+                Корзина покупок
+            </h1>
+        </div>
+
+        <div class="cart-content">
+            {% if cart_items %}
+            <div class="cart-items">
+                {% for item in cart_items %}
+                <div class="cart-item">
+                    <div class="item-image-container">
+                        {% if item.kitchen.image %}
+                            <img src="{{ item.kitchen.image.url }}" alt="{{ item.kitchen.name }}" class="item-image">
+                        {% else %}
+                            <div style="width: 100px; height: 100px; background: #f1f1f1; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-image" style="color: #bdc3c7;"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="item-info">
+                        <h4>{{ item.kitchen.name }}</h4>
+                        <p>{{ item.kitchen.description|truncatewords:15 }}</p>
+                    </div>
+
+                    <div class="item-price">
+                        {{ item.kitchen.price }} ₽
+                    </div>
+
+                    <div class="item-quantity">
+                        <button class="quantity-btn">-</button>
+                        <input type="text" class="quantity-input" value="1">
+                        <button class="quantity-btn">+</button>
+                    </div>
+
+                    <div class="item-total">
+                        {{ item.kitchen.price }} ₽
+                    </div>
+
+                    <button class="item-remove">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="cart-summary">
+                <h3 class="summary-title">Итог заказа</h3>
+
+                <div class="summary-row">
+                    <span>Товары ({{ cart_items|length }})</span>
+                    <span>{{ total_price }} ₽</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Доставка</span>
+                    <span>Бесплатно</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Скидка</span>
+                    <span style="color: #e74c3c;">- 0 ₽</span>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>Итого</span>
+                    <span>{{ total_price }} ₽</span>
+                </div>
+
+                <div class="promo-code">
+                    <h4 class="promo-title">Есть промокод?</h4>
+                    <div class="promo-input">
+                        <input type="text" placeholder="Введите промокод">
+                        <button class="btn-promo">Применить</button>
+                    </div>
+                </div>
+
+                <div class="cart-actions">
+                    <a href="{% url 'catalog' %}" class="btn btn-outline">
+                        <i class="fas fa-arrow-left"></i> Продолжить покупки
+                    </a>
+                    <a href="#" class="btn btn-primary">
+                        <i class="fas fa-credit-card"></i> Оформить заказ
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>Ваша корзина пуста</h3>
+                <p>Добавьте товары из каталога, чтобы совершить покупку</p>
+                <a href="{% url 'catalog' %}" class="btn btn-primary" style="margin-top: 20px;">
+                    <i class="fas fa-store"></i> Перейти в каталог
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Рекомендации -->
+    {% if not cart_items %}
+    <div style="margin-top: 60px;">
+        <h2 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">Популярные модели</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+            <!-- Здесь можно добавить вывод популярных товаров -->
+            <div style="text-align: center; padding: 30px; background: #f8f9fa; border-radius: 10px; grid-column: 1 / -1;">
+                <p>Добавьте товары в корзину для оформления заказа</p>
+                <a href="{% url 'catalog' %}" class="btn btn-primary" style="margin-top: 15px;">
+                    Перейти в каталог
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    // Обновление количества товаров
+    document.querySelectorAll('.quantity-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const input = this.parentElement.querySelector('.quantity-input');
+            let value = parseInt(input.value);
+
+            if (this.textContent === '+') {
+                value++;
+            } else {
+                if (value > 1) value--;
+            }
+
+            input.value = value;
+            updateCartTotal();
+        });
+    });
+
+    // Удаление товара
+    document.querySelectorAll('.item-remove').forEach(button => {
+        button.addEventListener('click', function() {
+            if (confirm('Удалить товар из корзины?')) {
+                this.closest('.cart-item').remove();
+                updateCartTotal();
+            }
+        });
+    });
+
+    function updateCartTotal() {
+        // Здесь можно реализовать обновление суммы через AJAX
+        console.log('Обновление суммы корзины');
+    }
+</script>
+{% endblock %}

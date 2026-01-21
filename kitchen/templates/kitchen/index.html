@@ -1,0 +1,282 @@
+{% extends 'kitchen/base.html' %}
+
+{% block title %}Элитные кухни на заказ в Москве | PremiumKitchen{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero section */
+    .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 100px 0;
+        text-align: center;
+        border-radius: 10px;
+        margin-bottom: 50px;
+    }
+    
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: white;
+    }
+    
+    .hero p {
+        font-size: 1.3rem;
+        max-width: 700px;
+        margin: 0 auto 30px;
+        color: #ecf0f1;
+    }
+    
+    .cta-button {
+        display: inline-block;
+        background: linear-gradient(45deg, #e67e22, #d35400);
+        color: white;
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 50px;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+    }
+    
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+    }
+    
+    /* Features */
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin: 50px 0;
+    }
+    
+    .feature-card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        transition: transform 0.3s;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px);
+    }
+    
+    .feature-icon {
+        font-size: 2.5rem;
+        color: #e67e22;
+        margin-bottom: 15px;
+    }
+    
+    /* Popular kitchens */
+    .section-title {
+        text-align: center;
+        margin: 60px 0 40px;
+        color: #2c3e50;
+        font-size: 2.2rem;
+    }
+    
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 3px;
+        background: #e67e22;
+        margin: 15px auto;
+    }
+    
+    .kitchen-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    
+    .kitchen-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+    }
+    
+    .kitchen-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .kitchen-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+    
+    .kitchen-info {
+        padding: 20px;
+    }
+    
+    .kitchen-info h3 {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+        color: #2c3e50;
+    }
+    
+    .kitchen-description {
+        color: #7f8c8d;
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+    }
+    
+    .kitchen-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #27ae60;
+        margin-bottom: 15px;
+    }
+    
+    .kitchen-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+    }
+    
+    .btn-primary {
+        background: #3498db;
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        background: #2980b9;
+    }
+    
+    .btn-secondary {
+        background: #e67e22;
+        color: white;
+    }
+    
+    .btn-secondary:hover {
+        background: #d35400;
+    }
+    
+    .empty-catalog {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .empty-catalog i {
+        font-size: 4rem;
+        color: #bdc3c7;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Элитные кухни на заказ</h1>
+            <p>Индивидуальный дизайн, качественные материалы, профессиональная сборка. Создаем кухни вашей мечты с 2010 года.</p>
+            <a href="{% url 'catalog' %}" class="cta-button">Посмотреть каталог</a>
+        </div>
+    </section>
+    
+    <div class="container">
+        <!-- Features -->
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-ruler-combined"></i>
+                </div>
+                <h3>Индивидуальный замер</h3>
+                <p>Бесплатный выезд дизайнера, точные замеры, 3D-визуализация</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <h3>Качественные материалы</h3>
+                <p>Используем только проверенные материалы от ведущих производителей</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Доставка и сборка</h3>
+                <p>Быстрая доставка и профессиональная сборка в удобное для вас время</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Гарантия 5 лет</h3>
+                <p>Предоставляем расширенную гарантию на всю нашу продукцию</p>
+            </div>
+        </div>
+        
+        <!-- Popular kitchens -->
+        <h2 class="section-title">Популярные модели</h2>
+        
+        {% if kitchens %}
+            <div class="kitchen-grid">
+                {% for kitchen in kitchens|slice:":6" %}
+                <div class="kitchen-card">
+                    {% if kitchen.image %}
+                        <img src="{{ kitchen.image.url }}" alt="{{ kitchen.title }}" class="kitchen-image">
+                    {% else %}
+                        <div style="height: 220px; background: #f1f1f1; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-image" style="font-size: 3rem; color: #bdc3c7;"></i>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="kitchen-info">
+                        <h3>{{ kitchen.title }}</h3>
+                        <p class="kitchen-description">{{ kitchen.description|truncatewords:15 }}</p>
+                        <div class="kitchen-price">{{ kitchen.price }} ₽</div>
+                        <div class="kitchen-actions">
+                            <a href="{% url 'detail' kitchen.slug %}" class="btn btn-primary">Подробнее</a>
+                            <a href="{% url 'cart_add' kitchen.id %}" class="btn btn-secondary">
+                                <i class="fas fa-shopping-cart"></i> В корзину
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div style="text-align: center; margin: 50px 0;">
+                <a href="{% url 'catalog' %}" class="btn btn-secondary" style="padding: 15px 40px; font-size: 1.1rem;">
+                    Смотреть все модели <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        {% else %}
+            <div class="empty-catalog">
+                <i class="fas fa-utensils"></i>
+                <h2>Каталог пуст</h2>
+                <p>Пока в нашем каталоге нет кухонь. Добавьте их через админ-панель.</p>
+                <a href="/admin/" class="btn btn-secondary" style="margin-top: 20px;">Перейти в админку</a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
